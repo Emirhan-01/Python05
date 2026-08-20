@@ -31,14 +31,14 @@ class NumericProcessor(DataProcessor):
         if isinstance(data, list):
             if not data:
                 return False
-            return all(isinstance(i , (int, float))
-                    and not isinstance(i, bool) for i in data)
+            return all(isinstance(i, (int, float))
+                       and not isinstance(i, bool) for i in data)
         return False
 
     def ingest(self, data: int | float | list[int | float]) -> None:
         if not self.validate(data):
             raise ValueError("Improper numeric data")
-        items = data if isinstance(data, list) else [data] #muhteşem python
+        items = data if isinstance(data, list) else [data]
         for item in items:
             self._storage.append(str(item))
             self._total += 1
