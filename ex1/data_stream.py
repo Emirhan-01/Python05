@@ -64,7 +64,7 @@ class TextProcessor(DataProcessor):
 
     def ingest(self, data: str | list[str]) -> None:
         if not self.validate(data):
-            raise ValueError("Imperor text data")
+            raise ValueError("Improper text data")
         items = data if isinstance(data, list) else [data]
         for item in items:
             self._storage.append(item)
@@ -95,7 +95,8 @@ class LogProcessor(DataProcessor):
             raise ValueError("Improper log data")
         items = data if isinstance(data, list) else [data]
         for item in items:
-            self._storage.append(f"{item['log_level']}: {item['log_message']}")
+            self._storage.append(
+                f"{item['log_level']}: {item['log_message']}")
             self._total += 1
 
 
