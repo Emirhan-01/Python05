@@ -105,8 +105,8 @@ if __name__ == "__main__":
 
     print("Processing data: [1, 2, 3, 4, 5]")
     num_proc.ingest([1, 2, 3, 4, 5])
-    print("Extracting 5 values...")
-    for _ in range(5):
+    print("Extracting 3 values...")
+    for _ in range(3):
         rank, value = num_proc.output()
         print(f"Numeric value {rank}: {value}")
 
@@ -116,8 +116,8 @@ if __name__ == "__main__":
     print(f"Trying to validate input '42': {text_proc.validate(42)}")
     print("Processing data: ['Hello', 'Nexus', 'World']")
     text_proc.ingest(['Hello', 'Nexus', 'World'])
-    print("Extracting 3 values...")
-    for _ in range(3):
+    print("Extracting 1 values...")
+    for _ in range(1):
         rank, value = text_proc.output()
         print(f"Text valur {rank}: {value}")
 
