@@ -30,15 +30,12 @@ class NumericProcessor(DataProcessor):
     display_name: str = "Numeric Processor"
 
     def validate(self, data: typing.Any) -> bool:
-        if isinstance(data, bool):
-            return False
         if isinstance(data, (int, float)):
             return True
         if isinstance(data, list):
             if not data:
                 return False
-            return all(isinstance(i, (int, float))
-                       and not isinstance(i, bool) for i in data)
+            return all(isinstance(i, (int, float)) for i in data)
         return False
 
     def ingest(self, data: int | float | list[int | float]) -> None:
@@ -78,15 +75,15 @@ class LogProcessor(DataProcessor):
         if isinstance(data, dict):
             if not data:
                 return False
-            return all(isinstance(k, str) and isinstance(v, str)
-                       for k, v in data.items())
+            return all((k == 'log_level' or k == 'log_message') and
+                       isinstance(v, str) for k, v in data.items())
         if isinstance(data, list):
             if not data:
                 return False
             return all(
                 isinstance(item, dict) and item
-                and all(isinstance(k, str) and isinstance(v, str)
-                        for k, v in item.items())
+                and all((k == 'log_level' or k == 'log_message') and
+                        isinstance(v, str) for k, v in item.items())
                 for item in data)
         return False
 
